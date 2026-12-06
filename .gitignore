@@ -1,5 +1,8 @@
 node_modules/
 dist/
-*.db
-*.db-*
 .env
+.env.local
+.env.*.local
+.vercel/
+src/assets/
+public/

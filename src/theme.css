@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-body: "Tajawal", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #e9f4fe;
+  --surface: #ffffff;
+  --text: #12325e;
+  --dim: #4a6b96;
+  --border: rgba(15, 111, 224, 0.16);
+  --accent: #0f6fe0;
+  --navy: #0a2f6b;
+  --navy2: #0b3d91;
+  --blue: #0f6fe0;
+  --blue2: #2b8bf5;
+  --sky: #8ec9f8;
+  --teal: #0e9f8f;
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass2: rgba(255, 255, 255, 0.74);
+  --stroke: rgba(255, 255, 255, 0.85);
+  --shadow: 0 18px 45px rgba(15, 90, 190, 0.16);
+  --radius: 18px;
+  --space-surface: var(--surface);
+  --space-surface-alt: #f2f8ff;
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* No horizontal page scroll at any viewport: decorative liquid-glass
+     shapes (ribbons, bubbles, blobs) extend past the screen edges by
+     design, and `clip` — unlike `hidden` — does not break the sticky
+     header. The fallback keeps older browsers on `hidden`. */
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background:
+    radial-gradient(640px 320px at 88% -4%, rgba(125, 185, 245, 0.5), transparent 62%),
+    radial-gradient(720px 400px at 6% 32%, rgba(90, 165, 239, 0.32), transparent 62%),
+    radial-gradient(820px 440px at 50% 108%, rgba(125, 185, 245, 0.45), transparent 62%),
+    linear-gradient(180deg, #c8e4fc 0%, #e2f1ff 30%, #eef7ff 58%, #f8fcff 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  position: relative;
+}
+
+/* Media and embeds can never push the page wider than the screen. */
+img, svg, video, iframe {
+  max-width: 100%;
+}
+
+/* Grid items default to min-width:auto, so one wide child (a rich-text
+   comparison table inside a service page, say) can force its whole column
+   — and the page — wider than the phone screen. Let grid columns shrink;
+   wide content then scrolls inside its own overflow-x:auto wrapper. */
+main .grid > * {
+  min-width: 0;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  color: var(--navy);
+}
+
+p {
+  line-height: 1.9;
+}
+
+/* ---------- Liquid glass background ---------- */
+.liquid {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100vw;
+  z-index: -2;
+  overflow: hidden;
+  overflow: clip;
+  background:
+    radial-gradient(640px 320px at 88% -4%, rgba(125, 185, 245, 0.55), transparent 62%),
+    radial-gradient(720px 400px at 6% 32%, rgba(90, 165, 239, 0.36), transparent 62%),
+    radial-gradient(820px 440px at 50% 108%, rgba(125, 185, 245, 0.5), transparent 62%),
+    linear-gradient(160deg, #bfe0fb 0%, #d9efff 32%, #eef7ff 58%, #ffffff 100%);
+  pointer-events: none;
+}
+.liquid .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(34px);
+  opacity: 0.75;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+.liquid .b1 { width: 560px; height: 560px; background: #5aa5ef; top: -160px; inset-inline-start: -120px; }
+.liquid .b2 { width: 480px; height: 480px; background: #7db9f5; top: 30%; inset-inline-end: -150px; opacity: 0.6; animation-delay: -6s; }
+.liquid .b3 { width: 460px; height: 460px; background: #2b8bf5; bottom: -190px; inset-inline-start: 30%; opacity: 0.38; animation-delay: -12s; }
+.liquid .b4 { width: 300px; height: 300px; background: #a8d8ff; top: 56%; inset-inline-start: -110px; opacity: 0.65; animation-delay: -3s; }
+.liquid .ribbon {
+  position: absolute;
+  width: 150%;
+  height: 260px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(190, 225, 255, 0.5) 48%, rgba(255, 255, 255, 0) 100%);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.75);
+  filter: blur(3px);
+  box-shadow: 0 -22px 44px rgba(255, 255, 255, 0.65) inset, 0 30px 55px rgba(90, 165, 239, 0.28);
+}
+.liquid .r1 { top: -130px; left: -25%; transform: rotate(-5deg); }
+.liquid .r2 { bottom: -140px; right: -25%; transform: rotate(4deg); }
+.liquid .r3 { top: 37%; left: -35%; height: 200px; transform: rotate(7deg); opacity: 0.85; }
+.liquid .r4 { top: 64%; right: -38%; height: 210px; transform: rotate(-6deg); opacity: 0.8; }
+.liquid .streak {
+  position: absolute;
+  width: 46%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1) 30%, rgba(255, 255, 255, 1) 70%, transparent);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.9);
+  filter: blur(1px);
+}
+.liquid .s1 { top: 11%; inset-inline-start: 6%; transform: rotate(-4deg); }
+.liquid .s2 { bottom: 15%; inset-inline-end: 4%; transform: rotate(3deg); }
+.liquid .s3 { top: 47%; inset-inline-end: 10%; width: 34%; transform: rotate(-3deg); }
+.liquid .s4 { top: 79%; inset-inline-start: 12%; width: 30%; transform: rotate(2deg); }
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(50px, 36px) scale(1.1); }
+}
+
+/* Glass bubbles / droplets — the domed liquid shapes from the design. */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.98) 0%, rgba(210, 235, 255, 0.4) 42%, rgba(125, 185, 245, 0.22) 72%, rgba(90, 165, 239, 0.14) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset -10px -14px 28px rgba(90, 165, 239, 0.28), inset 6px 8px 18px rgba(255, 255, 255, 0.75), 0 16px 34px rgba(90, 165, 239, 0.2);
+  animation: bob 9s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12px); }
+}
+.liquid .bu1 { width: 118px; height: 118px; top: 15%; inset-inline-end: 3.5%; }
+.liquid .bu2 { width: 62px; height: 62px; top: 57%; inset-inline-start: 2.5%; animation-delay: -3s; }
+.liquid .bu3 { width: 178px; height: 178px; bottom: -64px; inset-inline-end: 11%; opacity: 0.75; animation-delay: -5s; }
+.liquid .bu4 { width: 44px; height: 44px; top: 33%; inset-inline-start: 11%; animation-delay: -1.5s; }
+.liquid .bu5 { width: 84px; height: 84px; top: 84%; inset-inline-end: 26%; opacity: 0.8; animation-delay: -7s; }
+
+/* Flowing liquid wave used inside sections (hero bottom, services). */
+.liquid-wave {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+/* Diagonal shine streak laid over glass cards and photos. */
+.shine {
+  position: relative;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.38) 45%, rgba(255, 255, 255, 0.05) 58%, transparent 72%);
+  pointer-events: none;
+}
+
+/* ---------- Glass surfaces ---------- */
+.glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.44) 46%, rgba(178, 220, 255, 0.4) 100%);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), inset 0 -16px 30px rgba(125, 185, 245, 0.16), var(--shadow);
+}
+.glass-strong {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.66) 48%, rgba(196, 228, 255, 0.55) 100%);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 1), inset 0 -14px 28px rgba(125, 185, 245, 0.14), var(--shadow);
+}
+
+/* ---------- Mobile: make the liquid shapes read at phone width ---------- */
+@media (max-width: 640px) {
+  .liquid .b1 { width: 94vw; height: 94vw; top: -20vw; inset-inline-start: -26vw; }
+  .liquid .b2 { width: 82vw; height: 82vw; top: 33%; inset-inline-end: -32vw; }
+  .liquid .b3 { width: 88vw; height: 88vw; bottom: -26vw; inset-inline-start: 16%; }
+  .liquid .b4 { width: 56vw; height: 56vw; top: 58%; inset-inline-start: -22vw; }
+  .liquid .ribbon { width: 230%; left: -65%; height: 190px; }
+  .liquid .r1 { top: -100px; }
+  .liquid .r2 { bottom: -110px; right: -65%; }
+  .liquid .r3 { top: 39%; height: 160px; }
+  .liquid .r4 { top: 66%; height: 170px; right: -70%; }
+  .liquid .streak { width: 66%; }
+  .liquid .s3 { width: 48%; }
+  .liquid .s4 { width: 44%; }
+  .liquid .bu1 { width: 84px; height: 84px; top: 13%; inset-inline-end: 2%; }
+  .liquid .bu3 { width: 128px; height: 128px; bottom: -44px; }
+  .liquid .bu5 { display: none; }
+}
+
+/* ---------- Scroll reveal: soft fade + slide/scale as sections enter ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Light parallax on the liquid ribbons and bubbles while scrolling
+   (progressive enhancement: only where scroll-driven animations exist). */
+@supports (animation-timeline: scroll()) {
+  .liquid .ribbon {
+    animation: plx-a 1s linear both;
+    animation-timeline: scroll(root);
+  }
+  .liquid .bubble {
+    animation:
+      bob 9s ease-in-out infinite alternate,
+      plx-b 1s linear both;
+    animation-timeline: auto, scroll(root);
+  }
+}
+@keyframes plx-a {
+  from { translate: 0 0; }
+  to { translate: 0 -70px; }
+}
+@keyframes plx-b {
+  from { translate: 0 0; }
+  to { translate: 0 -120px; }
+}
+
+/* ---------- Falcon intro splash: the brand falcon soars over the Riyadh
+   skyline, then dives to the centre and settles in as the logo while the
+   site opens underneath. Pure CSS transforms/opacity — light and short
+   (~1.5s end to end, hard-capped at 2s in App), tap anywhere to skip. ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background:
+    radial-gradient(520px 260px at 78% 6%, rgba(255, 255, 255, 0.85), transparent 62%),
+    linear-gradient(180deg, #a9d6fb 0%, #cfeaff 34%, #e9f5ff 62%, #f7fcff 100%);
+  transition: opacity 0.5s ease;
+}
+.intro-leaving { opacity: 0; pointer-events: none; }
+.intro-cloud {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(4px);
+  animation: intro-cloud-drift 6s ease-in-out infinite alternate;
+}
+.intro-cloud.c1 { width: 160px; height: 46px; top: 11%; inset-inline-start: 7%; }
+.intro-cloud.c2 { width: 220px; height: 58px; top: 21%; inset-inline-end: 5%; animation-delay: -2s; }
+.intro-cloud.c3 { width: 112px; height: 36px; top: 33%; inset-inline-start: 24%; opacity: 0.75; animation-delay: -4s; }
+@keyframes intro-cloud-drift {
+  from { transform: translateX(-16px); }
+  to { transform: translateX(16px); }
+}
+.intro-skyline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 30vh;
+  min-height: 130px;
+  animation: intro-skyline-in 1s ease-out both;
+}
+@keyframes intro-skyline-in {
+  from { transform: translateY(26px); }
+  to { transform: translateY(0); }
+}
+.intro-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+}
+.intro-pulse {
+  position: absolute;
+  top: 108px;
+  left: 50%;
+  width: 230px;
+  height: 230px;
+  margin: -115px 0 0 -115px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 0 34px rgba(125, 185, 245, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  animation: intro-pulse 0.55s ease-out 0.95s both;
+}
+@keyframes intro-pulse {
+  0% { opacity: 0.85; transform: scale(0.45); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+.intro-falcon {
+  position: relative;
+  width: 216px;
+  height: 215px;
+  animation: falcon-flight 1.15s cubic-bezier(0.45, 0.02, 0.35, 1) both;
+  filter: drop-shadow(0 14px 22px rgba(15, 90, 190, 0.35));
+  will-change: transform, opacity;
+}
+@keyframes falcon-flight {
+  0% { transform: translate(-42vw, -30vh) scale(0.28) rotate(-10deg); opacity: 0; }
+  8% { opacity: 1; }
+  30% { transform: translate(-8vw, -34vh) scale(0.4) rotate(6deg); opacity: 1; }
+  55% { transform: translate(10vw, -22vh) scale(0.48) rotate(12deg); }
+  76% { transform: translate(3vw, -6vh) scale(0.78) rotate(2deg); }
+  91% { transform: translate(0, -1vh) scale(1.1) rotate(-2deg); }
+  100% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+}
+/* The bird that flies: the crystal falcon alone, wings spread. */
+.intro-bird {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 216px;
+  height: auto;
+  animation: falcon-bob 0.38s ease-in-out 3 both;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.intro-bird-landed {
+  opacity: 0;
+  transform: scale(0.86);
+}
+/* The full logo (ring, island, wordmark) fades in once the falcon lands. */
+.intro-logo-full {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+.intro-logo-shown {
+  opacity: 1;
+  transform: scale(1);
+}
+@keyframes falcon-bob {
+  0% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(2.5deg) translateY(-4px); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+.intro-loading {
+  margin-top: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--navy);
+  opacity: 0;
+  animation: intro-fade-up 0.4s ease-out 0.95s both;
+}
+.intro-hint {
+  position: absolute;
+  bottom: 20px;
+  inset-inline: 0;
+  z-index: 3;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--dim);
+  opacity: 0;
+  animation: intro-fade-up 0.4s ease-out 0.5s both;
+}
+@keyframes intro-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Tapped to skip: freeze everything on the settled final frame — the
+   full logo, exactly as it ends after a natural landing. */
+.intro-settled .intro-falcon { animation: none; transform: none; opacity: 1; }
+.intro-settled .intro-bird { animation: none; opacity: 0; }
+.intro-settled .intro-logo-full { opacity: 1; transform: none; }
+.intro-settled .intro-loading { animation: none; opacity: 1; transform: none; }
+.intro-settled .intro-pulse { animation: none; opacity: 0; }
+.intro-settled .intro-hint { display: none; }
+
+/* ---------- 3D tilt cards ---------- */
+.tilt-wrap { perspective: 900px; }
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+@media (hover: hover) {
+  .tilt:hover {
+    transform: rotateX(4deg) rotateY(-5deg) translateY(-6px);
+    box-shadow: 0 30px 60px rgba(15, 90, 190, 0.28);
+  }
+}
+
+/* ---------- Visual-edit mode ---------- */
+.edit-mode [data-editable] {
+  outline: 2px dashed rgba(15, 111, 224, 0.65);
+  outline-offset: 3px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.edit-mode [data-editable]:hover {
+  outline: 2px solid var(--blue);
+  background: rgba(43, 139, 245, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid .blob { animation: none; }
+  .liquid .ribbon { animation: none; }
+  .bubble { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .intro-falcon, .intro-bird, .intro-cloud, .intro-skyline, .intro-pulse { animation: none; }
+  .intro-bird, .intro-logo-full { transition: none; }
+  .intro-pulse { display: none; }
+  .intro-loading, .intro-hint { animation: none; opacity: 1; transform: none; }
+  .tilt { transition: none; }
+  .tilt:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
